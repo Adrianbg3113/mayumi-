@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Mayumi 🖤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#050008;
+color:#eee;
+font-family:'Cinzel', serif;
+overflow:hidden;
+}
+
+
+/* ================= LOGIN ================= */
+
+#login{
+position:fixed;
+inset:0;
+background:radial-gradient(#150020,#000);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+z-index:50;
+}
+
+#login h2{
+color:#d8b0ff;
+margin-bottom:15px;
+}
+
+#login p{margin-bottom:20px;}
+
+#login input{
+background:none;
+border:1px solid #a020f0;
+color:#fff;
+
+padding:12px;
+width:220px;
+
+text-align:center;
+border-radius:8px;
+
+font-family:'Cinzel', serif;
+}
+
+#login button{
+margin-top:15px;
+
+background:none;
+border:1px solid #a020f0;
+color:#fff;
+
+padding:10px 25px;
+border-radius:8px;
+
+cursor:pointer;
+}
+
+#error{
+color:#ff77aa;
+margin-top:10px;
+}
+
+
+/* ================= CANVAS ================= */
+
+#bg{
+position:fixed;
+inset:0;
+z-index:-2;
+}
+
+
+/* ================= MAIN ================= */
+
+#main{
+position:fixed;
+inset:0;
+
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+
+/* ================= CARD ================= */
+
+.card{
+background:rgba(20,0,30,.9);
+
+padding:30px 24px;
+
+border:1px solid #a020f0;
+box-shadow:0 0 35px #6a0dad;
+
+text-align:center;
+border-radius:16px;
+
+width:90%;
+max-width:500px;
+}
+
+h1{
+font-size:2rem;
+color:#d8b0ff;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.05rem;
+line-height:1.8;
+white-space:pre-line;
+}
+
+
+/* ================= BUTTON ================= */
+
+#btn{
+margin-top:24px;
+width:100%;
+
+background:none;
+border:1px solid #a020f0;
+color:#fff;
+
+padding:14px 0;
+border-radius:10px;
+
+cursor:pointer;
+}
+
+#btn:hover{
+box-shadow:0 0 18px #a020f0;
+}
+
+
+/* ================= BATS ================= */
+
+.bat{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+opacity:.7;
+
+animation:fly linear infinite;
+}
+
+@keyframes fly{
+
+from{
+transform:translateX(-50px);
+}
+
+to{
+transform:translateX(110vw);
+}
+
+}
+
+
+/* ================= CANDLES ================= */
+
+.candle{
+position:fixed;
+bottom:0;
+
+font-size:26px;
+opacity:0.8;
+
+animation:flicker 1.5s infinite;
+}
+
+@keyframes flicker{
+
+0%{opacity:0.7;}
+50%{opacity:1;}
+100%{opacity:0.7;}
+
+}
+
+
+/* ================= FINAL ================= */
+
+#final{
+position:fixed;
+inset:0;
+
+background:radial-gradient(#2a0035,#000);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+opacity:0;
+pointer-events:none;
+
+transition:2s;
+z-index:40;
+}
+
+#final.show{
+opacity:1;
+pointer-events:auto;
+}
+
+#final h2{
+font-size:2.3rem;
+color:#d8b0ff;
+margin-bottom:20px;
+}
+
+#final p{
+font-size:1.2rem;
+max-width:500px;
+line-height:1.8;
+}
+
+
+/* ================= COFFINS ================= */
+
+.coffin{
+position:fixed;
+top:50%;
+transform:translateY(-50%);
+
+font-size:70px;
+opacity:0.8;
+
+animation:float 3s infinite;
+}
+
+.coffin.left{left:20px;}
+.coffin.right{right:20px;}
+
+@keyframes float{
+
+0%{transform:translateY(-50%)}
+50%{transform:translateY(-65%)}
+100%{transform:translateY(-50%)}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+<source src="musica/LUCY - Nana  OP 3  Sub. español  Romaji  [AMV].mp3">
+</audio>
+
+
+<!-- LOGIN -->
+<div id="login">
+
+<h2>Acceso Secreto 🔐</h2>
+<p>Solo para quien guarda mi corazón</p>
+
+<input type="password" id="pass">
+<button onclick="check()">Entrar</button>
+
+<div id="error"></div>
+
+</div>
+
+
+<canvas id="bg"></canvas>
+
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="card">
+
+<h1>Mayumi 🖤</h1>
+
+<p id="text"></p>
+
+<button id="btn">Seguir leyendo</button>
+
+</div>
+
+</div>
+
+
+<!-- FINAL -->
+<div id="final">
+
+<div class="coffin left">⚰️</div>
+<div class="coffin right">⚰️</div>
+
+<h2>grcias por venir de casualidad 
+    a mi vida :,v 💜</h2>
+
+<p>
+
+Gracias por existir. creditos a tu mama y tu papa xD<br><br>
+
+Por bailar conmigo.<br>
+Por escucharme<br>
+Por quedarte, cuando llore jajaj que gay soy<br><br>
+
+me despido con un buenas noches preciosa 
+tuyo por siempre <br><br>
+
+— A G 🖤
+jajaajaj
+</p>
+
+</div>
+
+
+<script>
+
+/* ================= PASSWORD ================= */
+
+const SECRET="331216";
+
+const music=document.getElementById("bgMusic");
+music.volume=0.4;
+
+
+function check(){
+
+const input=document.getElementById("pass").value;
+
+if(input===SECRET){
+
+document.getElementById("login").style.display="none";
+document.getElementById("main").style.display="flex";
+
+music.play();
+
+init();
+spawnCandles();
+
+}else{
+
+document.getElementById("error").innerText="Clave incorrecta 💔";
+}
+
+}
+
+
+/* ================= THREE ================= */
+
+let scene,camera,renderer,pts;
+
+function init(){
+
+const canvas=document.getElementById("bg");
+
+scene=new THREE.Scene();
+
+// NIEBLA
+scene.fog=new THREE.FogExp2(0x0a0012,0.02);
+
+camera=new THREE.PerspectiveCamera(
+75,
+innerWidth/innerHeight,
+0.1,
+1000
+);
+
+renderer=new THREE.WebGLRenderer({
+canvas,
+alpha:true,
+antialias:true
+});
+
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+camera.position.z=28;
+
+
+// PARTICLES
+const count=1200;
+
+const pos=new Float32Array(count*3);
+
+for(let i=0;i<pos.length;i++){
+pos[i]=(Math.random()-0.5)*180;
+}
+
+const geo=new THREE.BufferGeometry();
+geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+
+const mat=new THREE.PointsMaterial({
+color:0xaa66ff,
+size:0.45,
+opacity:0.8,
+transparent:true
+});
+
+pts=new THREE.Points(geo,mat);
+
+scene.add(pts);
+
+animate();
+type();
+
+}
+
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+pts.rotation.y+=0.0004;
+pts.rotation.x+=0.0002;
+
+// NIEBLA VIVA
+scene.fog.density=
+0.015+Math.sin(Date.now()*0.0003)*0.006;
+
+renderer.render(scene,camera);
+
+}
+
+
+/* ================= TEXT ================= */
+
+const messages=[
+
+`Mayumi…
+agarrate los pantalones,
+que me quedo bonito .`,
+
+`Eres tan preciosa
+como la luna llena de ayer,
+04/02/2026.`,
+
+`Como Nana,soy migajero
+pero migajero por ti preciosa xD.`,
+
+`espero te guste mucho,
+lo que hago con mucho cariño.`,
+
+`Bailando Demon Hunters,
+éramos uno.`,
+
+`jaja eso lo hizo chat gpt 
+pero si eramos esque ya no sabia que poner .`,
+
+`pero en realidad lo que quiero decirte es que
+me gustas mucho mayumi `
+
+];
+
+
+let i=0,c=0,typing=false,timer=null;
+
+const text=document.getElementById("text");
+const btn=document.getElementById("btn");
+const final=document.getElementById("final");
+
+
+function type(){
+
+typing=true;
+
+if(c<messages[i].length){
+
+text.innerHTML+=messages[i][c];
+c++;
+
+timer=setTimeout(type,40);
+
+}else{
+typing=false;
+}
+
+}
+
+
+btn.addEventListener("click",nextText);
+
+
+function nextText(){
+
+if(typing){
+
+clearTimeout(timer);
+text.innerHTML=messages[i];
+typing=false;
+return;
+}
+
+spawnBats();
+
+i++;
+
+if(i>=messages.length){
+showFinal();
+return;
+}
+
+btn.innerText=i===messages.length-1
+?"Ver final 💜":"Seguir leyendo";
+
+c=0;
+text.innerHTML="";
+type();
+
+}
+
+
+/* ================= BATS ================= */
+
+function spawnBats(){
+
+for(let k=0;k<30;k++){
+
+let bat=document.createElement("div");
+
+bat.className="bat";
+bat.innerHTML="🦇";
+
+bat.style.left=Math.random()*100+"vw";
+bat.style.top=Math.random()*100+"vh";
+bat.style.fontSize=(16+Math.random()*25)+"px";
+
+bat.style.animationDuration=
+(3+Math.random()*4)+"s";
+
+document.body.appendChild(bat);
+
+setTimeout(()=>bat.remove(),7000);
+
+}
+
+}
+
+
+/* ================= CANDLES ================= */
+
+function spawnCandles(){
+
+for(let i=0;i<20;i++){
+
+let c=document.createElement("div");
+
+c.className="candle";
+c.innerHTML="🕯️";
+
+c.style.left=Math.random()*100+"vw";
+c.style.bottom=(Math.random()*20)+"px";
+
+c.style.fontSize=(22+Math.random()*20)+"px";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+
+/* ================= FINAL ================= */
+
+function showFinal(){
+
+document.getElementById("main").style.display="none";
+final.classList.add("show");
+
+finalHearts();
+
+}
+
+
+function finalHearts(){
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.innerHTML="💜";
+
+h.style.position="fixed";
+h.style.left=Math.random()*100+"vw";
+h.style.top="-20px";
+h.style.fontSize="22px";
+
+document.body.appendChild(h);
+
+let fall=setInterval(()=>{
+
+h.style.top=h.offsetTop+2+"px";
+
+if(h.offsetTop>innerHeight){
+
+clearInterval(fall);
+h.remove();
+
+}
+
+},25);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
